@@ -111,7 +111,11 @@ jobs:
                 LANSTAT_LOCAL_SRC=/src \
                 PKG_VERSION="$VER" \
                 V=s
-              find bin/packages -name "lanstat-*.apk" -exec cp -v {} /out/ \;
+              shopt -s nullglob
+              packages=(bin/packages/${{ matrix.arch }}/*/lanstat-*.apk)
+              [[ ${#packages[@]} -eq 1 ]]
+              package=${packages[0]##*/}
+              cp -v "${packages[0]}" "/out/${package%.apk}_${{ matrix.arch }}.apk"
             '
 
       - name: Upload .apk artifact
