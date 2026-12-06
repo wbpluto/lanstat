@@ -24,9 +24,10 @@ See **which device is using your bandwidth every second** — with ~1.8 MB RAM u
 
 ## Installation
 
-Version 1.0.2 fixes the embedded LuCI dashboard being covered by the navigation
-sidebar in themes such as Maofan. The view preserves the theme's content margins,
-page scrolling, and footer; dashboard styling stays inside its iframe.
+Version 1.0.3 removes the white gutters and duplicate page scrollbar from the
+embedded LuCI dashboard. It preserves the theme's sidebar offset while removing
+outer padding and hiding the footer only on this embedded view. The iframe fills
+the remaining viewport and owns dashboard scrolling, including on short screens.
 
 Download the matching package for your router architecture (`uname -m` or `opkg print-architecture` / `apk --print-arch`) from [GitHub Releases](../../releases):
 

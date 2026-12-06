@@ -22,6 +22,7 @@ src/web_assets.h: web/index.html web/oui_packed.txt scripts/embed_web.py
 	python3 scripts/embed_web.py web/index.html src/web_assets.h
 
 check-js:
+	node tests/test_luci_layout.js
 	python3 -c 'import re, subprocess, tempfile; html = open("web/index.html", encoding="utf-8").read(); s = re.findall(r"<script>(.*?)</script>", html, re.S); assert len(s) == 1; f = tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8"); f.write(s[0]); f.flush(); subprocess.run(["node", "--check", f.name], check=True); f.close()'
 	python3 -c 'import subprocess, tempfile; src = open("openwrt/www/luci-static/resources/view/lanstat.js", encoding="utf-8").read(); f = tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8"); f.write("function _luci_view() {\n" + src + "\n}\n"); f.flush(); subprocess.run(["node", "--check", f.name], check=True); f.close()'
 
