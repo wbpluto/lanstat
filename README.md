@@ -24,6 +24,10 @@ See **which device is using your bandwidth every second** — with ~1.8 MB RAM u
 
 ## Installation
 
+Version 1.0.2 fixes the embedded LuCI dashboard being covered by the navigation
+sidebar in themes such as Maofan. The view preserves the theme's content margins,
+page scrolling, and footer; dashboard styling stays inside its iframe.
+
 Download the matching package for your router architecture (`uname -m` or `opkg print-architecture` / `apk --print-arch`) from [GitHub Releases](../../releases):
 
 ### OpenWrt 25.12+ (`.apk`)

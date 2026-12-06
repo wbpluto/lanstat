@@ -24,6 +24,9 @@
 
 ## 安装方法
 
+1.0.2 版修复了 LuCI 嵌入面板被猫点饭等主题的侧栏菜单遮挡的问题。
+页面保留主题提供的内容区边距、滚动和页脚，监控面板样式仅作用于 iframe 内部。
+
 前往 [GitHub Releases](../../releases) 根据路由器架构（可通过 `uname -m` 或 `opkg print-architecture` / `apk --print-arch` 查看）下载对应安装包：
 
 ### OpenWrt 25.12 及以上（`.apk`）

@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define LANSTAT_VERSION "1.0.1"
+#define LANSTAT_VERSION "1.0.2"
 
 #define HIST_SEC_LEN 60
 #define HIST_MIN_LEN 60

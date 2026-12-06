@@ -32,13 +32,6 @@ return view.extend({
 			]);
 		}
 
-		var style = E('style', {}, [
-			'body[data-page="admin-status-lanstat"] { background: #0b1020 !important; overflow: hidden !important; }',
-			'body[data-page="admin-status-lanstat"] #maincontent, body[data-page="admin-status-lanstat"] #maincontent.container { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: #0b1020 !important; }',
-			'body[data-page="admin-status-lanstat"] #view, body[data-page="admin-status-lanstat"] .cbi-map { margin: 0 !important; padding: 0 !important; }',
-			'body[data-page="admin-status-lanstat"] footer { display: none !important; }'
-		].join('\n'));
-
 		var iframe = E('iframe', {
 			'src': url,
 			'title': _('lanstat'),
@@ -64,7 +57,6 @@ return view.extend({
 		window.addEventListener('resize', syncHeight);
 
 		return E('div', { 'class': 'cbi-map', 'style': 'margin-bottom: 0;' }, [
-			style,
 			iframe
 		]);
 	},
